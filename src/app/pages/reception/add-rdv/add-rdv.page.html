@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Créer un Rendez-vous</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="rdvForm" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="floating">Patient</ion-label>
+      <ion-select formControlName="patientId">
+        <ion-select-option *ngFor="let p of patients" [value]="p.id">{{ p.nom }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Médecin</ion-label>
+      <ion-select formControlName="medecinId">
+        <ion-select-option *ngFor="let m of medecins" [value]="m.id">{{ m.nom }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Date et Heure</ion-label>
+      <ion-datetime formControlName="dateHeure" presentation="date-time"></ion-datetime>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" color="success" class="ion-margin-top">
+      Ajouter le rendez-vous
+    </ion-button>
+  </form>
+</ion-content>

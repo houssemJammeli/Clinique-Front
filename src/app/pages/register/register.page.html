@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Inscription</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onRegister()">
+    <ion-item>
+      <ion-label position="floating">Nom</ion-label>
+      <ion-input [(ngModel)]="nom" name="nom" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Prénom</ion-label>
+      <ion-input [(ngModel)]="prenom" name="prenom" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input [(ngModel)]="email" name="email" type="email" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Mot de passe</ion-label>
+      <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Rôle</ion-label>
+      <ion-select [(ngModel)]="role" name="role">
+        <ion-select-option value="Patient">Patient</ion-select-option>
+        <ion-select-option value="Medecin">Médecin</ion-select-option>
+        <ion-select-option value="Receptionniste">Réceptionniste</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" color="primary" class="ion-margin-top">
+      S'inscrire
+    </ion-button>
+
+    <ion-button expand="block" fill="clear" color="medium" routerLink="/login">
+      Déjà un compte ? Se connecter
+    </ion-button>
+  </form>
+</ion-content>

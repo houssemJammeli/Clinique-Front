@@ -1,0 +1,18 @@
+<ion-list>
+  <ion-item *ngFor="let rdv of rendezVousList">
+    <ion-label>
+      <h2>{{ rdv.patientNom }} - {{ rdv.medecinNom }}</h2>
+      <p>Date : {{ rdv.dateHeure | date:'medium' }}</p>
+      <p>Réceptionniste : {{ rdv.receptionnisteNom }}</p>
+      <p>Statut : 
+        <span [ngClass]="{
+          'en-attente': rdv.statut === 0,
+          'confirme': rdv.statut === 1,
+          'annule': rdv.statut === 2
+        }">
+          {{ rdv.statut === 0 ? 'En attente' : rdv.statut === 1 ? 'Confirmé' : 'Annulé' }}
+        </span>
+      </p>
+    </ion-label>
+  </ion-item>
+</ion-list>

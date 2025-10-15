@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mes rendez-vous</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let rdv of rdvs">
+      <ion-label>
+        <h2>{{ rdv.patientNom }}</h2>
+        <p>{{ formatDate(rdv.dateHeure) }}</p>
+        <p>Statut : 
+          <span *ngIf="rdv.statut === 0">En attente</span>
+          <span *ngIf="rdv.statut === 1">Accepté ✅</span>
+          <span *ngIf="rdv.statut === 2">Refusé ❌</span>
+        </p>
+      </ion-label>
+      <ion-button *ngIf="rdv.statut === 0" color="success" (click)="accepter(rdv)">Accepter</ion-button>
+      <ion-button *ngIf="rdv.statut === 0" color="danger" (click)="refuser(rdv)">Refuser</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>
