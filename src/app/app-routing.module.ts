@@ -22,19 +22,7 @@ const routes: Routes = [
   {
     path: 'reception',
     canActivate: [AuthGuard],
-    loadChildren: () => import('./pages/reception/reception.module').then( m => m.ReceptionPageModule),
-    data: { role: 'Receptionniste' }
-  },
-  {
-    path: 'reception/rdv-list',
-    canActivate: [AuthGuard],
-    loadChildren: () => import('./pages/reception/rendezvous-list/rendezvous-list.module').then( m => m.RendezvousListPageModule),
-    data: { role: 'Receptionniste' }
-  },
-  {
-    path: 'reception/add-rdv',
-    canActivate: [AuthGuard],
-    loadChildren: () => import('./pages/reception/add-rdv/add-rdv.module').then( m => m.AddRdvPageModule),
+    loadChildren: () => import('./pages/reception/tabs/tabs.module').then(m => m.TabsPageModule),
     data: { role: 'Receptionniste' }
   },
   {
@@ -48,7 +36,8 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     loadChildren: () => import('./pages/patient/patient.module').then( m => m.PatientPageModule),
     data: { role: 'Patient' }
-  }
+  },
+  
 ];
 @NgModule({
   imports: [

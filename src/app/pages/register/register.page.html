@@ -1,46 +1,73 @@
-<ion-header>
+<ion-header translucent>
   <ion-toolbar color="primary">
-    <ion-title>Inscription</ion-title>
+    <ion-title class="ion-text-center">🩺 Inscription</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <form (ngSubmit)="onRegister()">
-    <ion-item>
-      <ion-label position="floating">Nom</ion-label>
-      <ion-input [(ngModel)]="nom" name="nom" required></ion-input>
-    </ion-item>
+<ion-content class="register-page" fullscreen>
 
-    <ion-item>
-      <ion-label position="floating">Prénom</ion-label>
-      <ion-input [(ngModel)]="prenom" name="prenom" required></ion-input>
-    </ion-item>
+  <div class="register-container">
 
-    <ion-item>
-      <ion-label position="floating">Email</ion-label>
-      <ion-input [(ngModel)]="email" name="email" type="email" required></ion-input>
-    </ion-item>
+    <ion-card class="register-card">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Créer un compte</ion-card-title>
+        <ion-card-subtitle class="ion-text-center">
+          Rejoignez notre clinique en quelques secondes
+        </ion-card-subtitle>
+      </ion-card-header>
 
-    <ion-item>
-      <ion-label position="floating">Mot de passe</ion-label>
-      <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
-    </ion-item>
+      <ion-card-content>
+        <form (ngSubmit)="onRegister()">
 
-    <ion-item>
-      <ion-label>Rôle</ion-label>
-      <ion-select [(ngModel)]="role" name="role">
-        <ion-select-option value="Patient">Patient</ion-select-option>
-        <ion-select-option value="Medecin">Médecin</ion-select-option>
-        <ion-select-option value="Receptionniste">Réceptionniste</ion-select-option>
-      </ion-select>
-    </ion-item>
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+            <ion-input [(ngModel)]="nom" name="nom" placeholder="Nom" required></ion-input>
+          </ion-item>
 
-    <ion-button expand="block" type="submit" color="primary" class="ion-margin-top">
-      S'inscrire
-    </ion-button>
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="person-circle-outline" color="primary"></ion-icon>
+            <ion-input [(ngModel)]="prenom" name="prenom" placeholder="Prénom" required></ion-input>
+          </ion-item>
 
-    <ion-button expand="block" fill="clear" color="medium" routerLink="/login">
-      Déjà un compte ? Se connecter
-    </ion-button>
-  </form>
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="mail-outline" color="primary"></ion-icon>
+            <ion-input [(ngModel)]="email" name="email" placeholder="Email" type="email" required></ion-input>
+          </ion-item>
+
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="lock-closed-outline" color="primary"></ion-icon>
+            <ion-input [(ngModel)]="password" name="password" placeholder="Mot de passe" type="password" required></ion-input>
+          </ion-item>
+
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="briefcase-outline" color="primary"></ion-icon>
+            <ion-select [(ngModel)]="role" name="role" placeholder="Sélectionnez un rôle" required>
+              <ion-select-option value="Patient">Patient</ion-select-option>
+              <ion-select-option value="Medecin">Médecin</ion-select-option>
+              <ion-select-option value="Receptionniste">Réceptionniste</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+        </form>
+      </ion-card-content>
+
+      <!-- Footer fixe pour le bouton -->
+      <ion-footer class="footer-btn">
+        <ion-toolbar>
+          <ion-button expand="full" color="success" shape="round" (click)="onRegister()">
+            S'inscrire
+          </ion-button>
+        </ion-toolbar>
+      </ion-footer>
+
+      <div class="ion-text-center login-link">
+        <ion-button fill="clear" color="medium" routerLink="/login">
+          Déjà un compte ? <strong>Se connecter</strong>
+        </ion-button>
+      </div>
+
+    </ion-card>
+
+  </div>
+
 </ion-content>

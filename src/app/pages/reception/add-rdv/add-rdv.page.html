@@ -1,32 +1,62 @@
-<ion-header>
+<ion-header translucent>
   <ion-toolbar color="primary">
-    <ion-title>Créer un Rendez-vous</ion-title>
+    <ion-title class="ion-text-center">📅 Créer un Rendez-vous</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <form [formGroup]="rdvForm" (ngSubmit)="onSubmit()">
-    <ion-item>
-      <ion-label position="floating">Patient</ion-label>
-      <ion-select formControlName="patientId">
-        <ion-select-option *ngFor="let p of patients" [value]="p.id">{{ p.nom }}</ion-select-option>
-      </ion-select>
-    </ion-item>
+<ion-content class="rdv-create-page" fullscreen>
 
-    <ion-item>
-      <ion-label position="floating">Médecin</ion-label>
-      <ion-select formControlName="medecinId">
-        <ion-select-option *ngFor="let m of medecins" [value]="m.id">{{ m.nom }}</ion-select-option>
-      </ion-select>
-    </ion-item>
+  <div class="form-container">
 
-    <ion-item>
-      <ion-label position="floating">Date et Heure</ion-label>
-      <ion-datetime formControlName="dateHeure" presentation="date-time"></ion-datetime>
-    </ion-item>
+    <ion-card class="rdv-card">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Nouvel Rendez-vous</ion-card-title>
+        <ion-card-subtitle class="ion-text-center">
+          Remplissez les informations ci-dessous
+        </ion-card-subtitle>
+      </ion-card-header>
 
-    <ion-button expand="block" type="submit" color="success" class="ion-margin-top">
-      Ajouter le rendez-vous
-    </ion-button>
-  </form>
+      <ion-card-content>
+        <form [formGroup]="rdvForm" (ngSubmit)="onSubmit()">
+
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+            <ion-select formControlName="patientId" placeholder="Sélectionner un patient">
+              <ion-select-option *ngFor="let p of patients" [value]="p.id">{{ p.nom }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="medkit-outline" color="primary"></ion-icon>
+            <ion-select formControlName="medecinId" placeholder="Sélectionner un médecin">
+              <ion-select-option *ngFor="let m of medecins" [value]="m.id">{{ m.nom }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item class="input-item" lines="none">
+            <ion-icon slot="start" name="calendar-outline" color="primary"></ion-icon>
+            <ion-datetime formControlName="dateHeure" presentation="date-time"></ion-datetime>
+          </ion-item>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <!-- Footer fixe pour le bouton -->
+  <ion-footer class="footer-btn">
+    <ion-toolbar>
+      <ion-button expand="full" color="success" shape="round" (click)="onSubmit()">
+        Ajouter le rendez-vous
+      </ion-button>
+    </ion-toolbar>
+  </ion-footer>
+
 </ion-content>

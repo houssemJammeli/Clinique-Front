@@ -36,7 +36,7 @@ export class LoginPage {
 
       // ✅ Redirection selon le rôle
       if (data.role === 'Receptionniste') {
-        this.router.navigate(['/reception']);
+        this.router.navigate(['/reception/rdv-list']);
       } else if (data.role === 'Medecin') {
         this.router.navigate(['/medecin']);
       } else if (data.role === 'Patient') {

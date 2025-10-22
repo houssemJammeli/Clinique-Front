@@ -1,0 +1,32 @@
+.register-page {
+  .register-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px;
+    margin-bottom: 100px; // espace pour footer
+  }
+
+  .register-card {
+    width: 100%;
+    max-width: 400px; // parfait pour iPhone SE
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 16px;
+    position: relative;
+  }
+
+  .input-item {
+    margin-bottom: 12px;
+  }
+
+  .login-link {
+    margin-top: 12px;
+  }
+}
+
+.footer-btn {
+  ion-toolbar {
+    padding: 8px;
+  }
+}

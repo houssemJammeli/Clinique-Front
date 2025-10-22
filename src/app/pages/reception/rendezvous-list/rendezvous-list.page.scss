@@ -1,0 +1,61 @@
+.rdv-page {
+  --background: linear-gradient(180deg, #f0f8ff 0%, #ffffff 100%);
+}
+
+.rdv-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+.rdv-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rdv-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+ion-card-title {
+  font-size: 17px;
+  color: #1976d2;
+}
+
+ion-card-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+ion-card-content p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.statut-attente {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.statut-confirme {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.statut-annule {
+  color: #f44336;
+  font-weight: 600;
+}
+
+.no-rdv {
+  margin-top: 40%;
+  color: #999;
+}
+
+.no-rdv ion-icon {
+  font-size: 60px;
+  color: #a0a0a0;
+}

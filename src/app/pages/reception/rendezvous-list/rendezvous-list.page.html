@@ -1,18 +1,45 @@
-<ion-list>
-  <ion-item *ngFor="let rdv of rendezVousList">
-    <ion-label>
-      <h2>{{ rdv.patientNom }} - {{ rdv.medecinNom }}</h2>
-      <p>Date : {{ rdv.dateHeure | date:'medium' }}</p>
-      <p>Réceptionniste : {{ rdv.receptionnisteNom }}</p>
-      <p>Statut : 
-        <span [ngClass]="{
-          'en-attente': rdv.statut === 0,
-          'confirme': rdv.statut === 1,
-          'annule': rdv.statut === 2
-        }">
-          {{ rdv.statut === 0 ? 'En attente' : rdv.statut === 1 ? 'Confirmé' : 'Annulé' }}
-        </span>
-      </p>
-    </ion-label>
-  </ion-item>
-</ion-list>
+<ion-header translucent>
+  <ion-toolbar color="primary">
+    <ion-title class="ion-text-center">📋 Liste des Rendez-vous</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="rdv-page ion-padding">
+
+  <div class="rdv-container" *ngIf="rendezVousList && rendezVousList.length > 0; else noRdv">
+    <ion-card *ngFor="let rdv of rendezVousList" class="rdv-card">
+      <ion-card-header>
+        <ion-card-title>{{ rdv.patientNom }} - {{ rdv.medecinNom }}</ion-card-title>
+        <ion-card-subtitle>Date : {{ rdv.dateHeure | date:'medium' }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p><strong>Réceptionniste :</strong> {{ rdv.receptionnisteNom }}</p>
+        <p>
+          <strong>Statut :</strong>
+          <span [ngClass]="{
+            'statut-attente': rdv.statut === 0,
+            'statut-confirme': rdv.statut === 1,
+            'statut-annule': rdv.statut === 2
+          }">
+            {{ rdv.statut === 0 ? 'En attente' : rdv.statut === 1 ? 'Confirmé' : 'Annulé' }}
+          </span>
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ng-template #noRdv>
+    <div class="no-rdv ion-text-center">
+      <ion-icon name="calendar-outline" size="large"></ion-icon>
+      <p>Aucun rendez-vous trouvé</p>
+    </div>
+  </ng-template>
+
+</ion-content>

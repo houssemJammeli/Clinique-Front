@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-import { ReceptionPageRoutingModule } from './reception-routing.module';
+import { TabsPageRoutingModule } from './tabs-routing.module';
 
-import { ReceptionPage } from './reception.page';
+import { TabsPage } from './tabs.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    ReceptionPageRoutingModule
+    TabsPageRoutingModule
   ],
-  declarations: [ReceptionPage]
+  declarations: [TabsPage]
 })
-export class ReceptionPageModule {}
+export class TabsPageModule {}

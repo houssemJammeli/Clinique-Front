@@ -1,0 +1,60 @@
+.rdv-page {
+  --background: linear-gradient(180deg, #f1f8ff 0%, #ffffff 100%);
+}
+
+.rdv-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rdv-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.rdv-card:hover {
+  transform: scale(1.02);
+}
+
+ion-card-title {
+  font-size: 18px;
+  color: #1e88e5;
+}
+
+ion-card-subtitle {
+  font-size: 14px;
+  color: #6b6b6b;
+}
+
+.statut-attente {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.statut-accepte {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.statut-refuse {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.rdv-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.no-rdv {
+  margin-top: 40%;
+  color: #999;
+}
+
+.no-rdv ion-icon {
+  font-size: 60px;
+  color: #a0a0a0;
+}

@@ -1,23 +1,49 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Mes rendez-vous</ion-title>
+<ion-header translucent>
+  <ion-toolbar color="primary">
+    <ion-title class="ion-text-center">📅 Mes Rendez-vous</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <ion-list>
-    <ion-item *ngFor="let rdv of rdvs">
-      <ion-label>
-        <h2>{{ rdv.patientNom }}</h2>
-        <p>{{ formatDate(rdv.dateHeure) }}</p>
-        <p>Statut : 
-          <span *ngIf="rdv.statut === 0">En attente</span>
-          <span *ngIf="rdv.statut === 1">Accepté ✅</span>
-          <span *ngIf="rdv.statut === 2">Refusé ❌</span>
+<ion-content class="rdv-page ion-padding">
+
+  <div class="rdv-container" *ngIf="rdvs && rdvs.length > 0; else noRdv">
+    <ion-card *ngFor="let rdv of rdvs" class="rdv-card">
+      <ion-card-header>
+        <ion-card-title>{{ rdv.patientNom }}</ion-card-title>
+        <ion-card-subtitle>{{ formatDate(rdv.dateHeure) }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>
+          <strong>Statut :</strong>
+          <span [ngClass]="{
+              'statut-attente': rdv.statut === 0,
+              'statut-accepte': rdv.statut === 1,
+              'statut-refuse': rdv.statut === 2
+            }">
+            {{ rdv.statut === 0 ? 'En attente' : rdv.statut === 1 ? 'Accepté ✅' : 'Refusé ❌' }}
+          </span>
         </p>
-      </ion-label>
-      <ion-button *ngIf="rdv.statut === 0" color="success" (click)="accepter(rdv)">Accepter</ion-button>
-      <ion-button *ngIf="rdv.statut === 0" color="danger" (click)="refuser(rdv)">Refuser</ion-button>
-    </ion-item>
-  </ion-list>
+
+        <div class="rdv-actions" *ngIf="rdv.statut === 0">
+          <ion-button color="success" size="small" (click)="accepter(rdv)">Accepter</ion-button>
+          <ion-button color="danger" size="small" (click)="refuser(rdv)">Refuser</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ng-template #noRdv>
+    <div class="ion-text-center no-rdv">
+      <ion-icon name="calendar-outline" size="large"></ion-icon>
+      <p>Aucun rendez-vous pour le moment</p>
+    </div>
+  </ng-template>
+
 </ion-content>

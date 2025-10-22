@@ -1,34 +1,44 @@
+<ion-header translucent>
+  <ion-toolbar color="primary">
+    <ion-title class="ion-text-center">📅 Mes Rendez-vous</ion-title>
 
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Mes Rendez-vous</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <ion-list *ngIf="rdvs.length > 0; else noRdv">
-    <ion-item *ngFor="let rdv of rdvs">
-      <ion-label>
-        <h2>Médecin : {{ rdv.medecinNom }} </h2>
-        <p>Date & Heure : {{ formatDate(rdv.dateHeure) }}</p>
-        <p>Statut : 
+<ion-content class="rdv-page ion-padding">
+
+  <div class="rdv-container" *ngIf="rdvs && rdvs.length > 0; else noRdv">
+    <ion-card *ngFor="let rdv of rdvs" class="rdv-card">
+      <ion-card-header>
+        <ion-card-title>Médecin : {{ rdv.medecinNom }}</ion-card-title>
+        <ion-card-subtitle>{{ formatDate(rdv.dateHeure) }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>
+          <strong>Statut :</strong>
           <span [ngClass]="{
-            'text-success': rdv.statut === 1,
-            'text-warning': rdv.statut === 0,
-            'text-danger': rdv.statut === 2
-          }">
+              'statut-attente': rdv.statut === 0,
+              'statut-confirme': rdv.statut === 1,
+              'statut-annule': rdv.statut === 2
+            }">
             {{ rdv.statut === 0 ? 'En attente' : rdv.statut === 1 ? 'Confirmé' : 'Annulé' }}
           </span>
         </p>
-      </ion-label>
-    </ion-item>
-  </ion-list>
-
-  <ng-template #noRdv>
-    <ion-card>
-      <ion-card-content>
-        Aucun rendez-vous trouvé.
       </ion-card-content>
     </ion-card>
+  </div>
+
+  <ng-template #noRdv>
+    <div class="no-rdv ion-text-center">
+      <ion-icon name="calendar-outline" size="large"></ion-icon>
+      <p>Aucun rendez-vous trouvé</p>
+    </div>
   </ng-template>
+
 </ion-content>

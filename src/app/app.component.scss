@@ -1,0 +1,26 @@
+.footer-location {
+  ion-toolbar {
+    font-size: 14px;
+    color: #333;
+  }
+}
+.app-container {
+  position: relative;
+  min-height: 100vh; /* occupe toute la hauteur de l’écran */
+  display: flex;
+  flex-direction: column;
+}
+
+ion-router-outlet {
+  flex: 1; /* prend tout l’espace disponible au-dessus du footer */
+}
+
+.footer-location {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: #f9f9f9;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RendezVous } from 'src/app/models/rendezvous.model';
+import { Auth } from 'src/app/services/auth';
 import { Rendezvous } from 'src/app/services/rendezvous';
 
 @Component({
@@ -11,7 +12,7 @@ import { Rendezvous } from 'src/app/services/rendezvous';
 export class RendezvousListPage implements OnInit {
   rendezVousList: any[] = []; // ⚠️ mettre any[] pour pouvoir ajouter patientNom, medecinNom, etc.
 
-  constructor(private rdvService: Rendezvous) { }
+  constructor(private rdvService: Rendezvous, private authService: Auth) { }
 
   ngOnInit() {
     this.loadRdv();
@@ -51,5 +52,9 @@ export class RendezvousListPage implements OnInit {
     const medecins = JSON.parse(localStorage.getItem('medecins') || '[]');
     const medecin = medecins.find((m: any) => m.id === id);
     return medecin ? medecin.nom : 'Médecin inconnu';
+  }
+
+  logout(){
+    this.authService.logoutAndRedirect();
   }
 }

@@ -1,0 +1,27 @@
+.rdv-create-page {
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px;
+    margin-bottom: 80px; // laisse de l'espace pour le footer
+  }
+
+  .rdv-card {
+    width: 100%;
+    max-width: 400px; // pour iPhone SE
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 16px;
+  }
+
+  .input-item {
+    margin-bottom: 12px;
+  }
+}
+
+.footer-btn {
+  ion-toolbar {
+    padding: 8px;
+  }
+}

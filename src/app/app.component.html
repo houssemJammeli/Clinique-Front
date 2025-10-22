@@ -1,3 +1,15 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <div class="app-container">
+    <!-- Contenu des pages -->
+    <ion-router-outlet></ion-router-outlet>
+
+    <!-- Footer conditionnel -->
+    <div class="footer-location" *ngIf="showFooter">
+      <ion-toolbar color="light">
+        <div class="ion-text-center">
+          📍 {{ location }}
+        </div>
+      </ion-toolbar>
+    </div>
+  </div>
 </ion-app>

@@ -2,12 +2,15 @@ import { Injectable } from '@angular/core';
 import { User } from '../models/user.model';
 import axios from 'axios';
 import * as jwt_decode from 'jwt-decode';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Auth {
   private baseUrl = 'https://localhost:7012/api/Auth'; // 👉 adapte le port selon ton API
+
+  constructor(private router: Router) { }
 
   async login(email: string, password: string) {
     const response = await axios.post(`${this.baseUrl}/login`, { email, password });
@@ -25,10 +28,11 @@ export class Auth {
     return response.data;
   }
 
-  logout() {
+  logoutAndRedirect() {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
     localStorage.removeItem('user');
+    this.router.navigate(['/login']);
   }
 
   isLoggedIn(): boolean {

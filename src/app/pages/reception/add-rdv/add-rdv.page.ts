@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AlertController, ToastController } from '@ionic/angular';
+import { Auth } from 'src/app/services/auth';
 import { MedecinService } from 'src/app/services/medecin-service';
 import { PatientService } from 'src/app/services/patient-service';
 import { Rendezvous } from 'src/app/services/rendezvous';
@@ -24,8 +25,9 @@ export class AddRdvPage implements OnInit {
     private rdvService: Rendezvous,
     private patientService: PatientService,
     private medecinService: MedecinService,
-    private alertCtrl: AlertController
-  ) {}
+    private alertCtrl: AlertController,
+    private authService: Auth
+  ) { }
 
   ngOnInit() {
     // 🔹 Récupération du réceptionniste connecté depuis le localStorage
@@ -82,16 +84,16 @@ export class AddRdvPage implements OnInit {
     }
 
     // 🔹 Préparer les données à envoyer à l’API
-  const rdvData: any = {
-  PatientId: Number(this.rdvForm.value.patientId),
-  MedecinId: Number(this.rdvForm.value.medecinId),
-  DateHeure: new Date(this.rdvForm.value.dateHeure),
-  Statut: 0
-};
+    const rdvData: any = {
+      PatientId: Number(this.rdvForm.value.patientId),
+      MedecinId: Number(this.rdvForm.value.medecinId),
+      DateHeure: new Date(this.rdvForm.value.dateHeure),
+      Statut: 0
+    };
 
-if (this.receptionnisteId != null) {
-  rdvData.ReceptionnisteId = this.receptionnisteId;
-}
+    if (this.receptionnisteId != null) {
+      rdvData.ReceptionnisteId = this.receptionnisteId;
+    }
 
 
     console.log('📤 Données envoyées à l’API :', rdvData);
@@ -118,6 +120,10 @@ if (this.receptionnisteId != null) {
         await alert.present();
       },
     });
+  }
+
+  logout() {
+    this.authService.logoutAndRedirect();
   }
 
 }

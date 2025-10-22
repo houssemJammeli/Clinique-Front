@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Auth } from 'src/app/services/auth';
 import { Rendezvous } from 'src/app/services/rendezvous';
 
 @Component({
@@ -12,7 +13,7 @@ export class MedecinPage implements OnInit {
   rdvs: any[] = [];
   medecinId!: number;
 
-  constructor(private rdvService: Rendezvous) {}
+  constructor(private rdvService: Rendezvous, private authService: Auth) {}
 
   ngOnInit() {
     const storedId = localStorage.getItem('userId');
@@ -55,6 +56,10 @@ export class MedecinPage implements OnInit {
 
   formatDate(dateStr: string): string {
     return new Date(dateStr).toLocaleString();
+  }
+
+  logout(){
+    this.authService.logoutAndRedirect();
   }
 
 }
